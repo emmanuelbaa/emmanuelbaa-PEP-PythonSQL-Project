@@ -16,7 +16,7 @@ cursor = conn.cursor()
 def main():
 
     # users table
-    cursor.execute('''CREATE TABLE IF NOT EXISTS users (
+   users = cursor.execute('''CREATE TABLE IF NOT EXISTS users (
                         userId INTEGER PRIMARY KEY,
                         firstName TEXT,
                         lastName TEXT
@@ -24,7 +24,7 @@ def main():
                    )
 
     # callLogs table (with FK to users table)
-    cursor.execute('''CREATE TABLE IF NOT EXISTS callLogs (
+    callLogs = cursor.execute('''CREATE TABLE IF NOT EXISTS callLogs (
         callId INTEGER PRIMARY KEY,
         phoneNumber TEXT,
         startTime INTEGER,
@@ -55,6 +55,10 @@ def main():
 def load_and_clean_users(file_path):
 
     print("TODO: load_users")
+    with open(file_path, "r") as f:
+        data = csv.reader(f)
+        for row in data:
+            loaded_users = f"INSERT INTO users(userId, firstName, lastName) VALUES({row})"
 
 
 # This function will load the callLogs.csv file into the callLogs table, discarding any records with incomplete data
