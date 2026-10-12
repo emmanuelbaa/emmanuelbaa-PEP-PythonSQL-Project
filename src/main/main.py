@@ -57,15 +57,20 @@ def load_and_clean_users(file_path):
     print("TODO: load_users")
     with open(file_path, "r") as f:
         data = csv.reader(f)
+        skip_header_row = next(data, None)
        
         for row in data:
             print(row)
             
             if len(row) < 3 or not all(field.strip() for field in row):
                 continue
-                print(row)
-            cursor.execute("INSERT INTO users(userId, firstName, lastName) VALUES (?,?,?)", row)
-            print(cursor.execute("SELECT * FROM users"))
+            
+            user_id = row[0].strip()
+            first_name = row[1].strip()
+            last_name = row[2].strip()
+                
+            cursor.execute("INSERT INTO users(userId, firstName, lastName) VALUES (?,?,?)", (user_id, first_name, last_name))
+            
     conn.commit()
 
 
