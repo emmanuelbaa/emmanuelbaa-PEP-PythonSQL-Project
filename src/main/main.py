@@ -68,11 +68,10 @@ def load_and_clean_users(file_path):
             if not all(field.strip() for field in row):
                 continue
             
-            user_id = row[0].strip()
-            first_name = row[1].strip()
+        
            
                 
-            cursor.execute("INSERT INTO users(userId, firstName, lastName) VALUES (?,?,?)", (user_id, first_name, last_name))
+            cursor.execute("INSERT INTO users(userId, firstName, lastName) VALUES (?,?,?)",row)
             
     conn.commit()
 
