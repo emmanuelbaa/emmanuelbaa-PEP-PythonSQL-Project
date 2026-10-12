@@ -70,7 +70,7 @@ def load_and_clean_users(file_path):
             
             user_id = row[0].strip()
             first_name = row[1].strip()
-            last_name = row[2].strip()
+           
                 
             cursor.execute("INSERT INTO users(userId, firstName, lastName) VALUES (?,?,?)", (user_id, first_name, last_name))
             
