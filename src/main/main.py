@@ -62,7 +62,7 @@ def load_and_clean_users(file_path):
         for row in data:
             print(row)
             
-            if len(row) != 2 or not all(row):
+            if len(row) != 3 or not all(row):
                 continue
 
       
