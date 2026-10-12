@@ -62,7 +62,7 @@ def load_and_clean_users(file_path):
             print(row)
             
             if len(row) < 3 or not all(field.strip() for field in row):
-                del(row)
+                continue
             cursor.execute("INSERT INTO users(userId, firstName, lastName) VALUES (?,?,?)", row)
             print(cursor.execute("SELECT * FROM users"))
     conn.commit()
