@@ -101,7 +101,7 @@ def write_user_analytics(csv_file_path):
 
     for user_id, start_time, end_time in columns:
         duration = end_time - start_time
-        total_duration[user_id] = total_duration.get(userId, 0) + duration
+        total_duration[user_id] = total_duration.get(user_id, 0) + duration
         num_calls[user_id]  = num_calls.get(user_id, 0) + 1
 
     with open(csv_file_path, "w", newline="") as f:
