@@ -66,7 +66,7 @@ def load_and_clean_users(file_path):
                 continue
 
       
-            cursor.execute("INSERT INTO users(userId, firstName, lastName) VALUES (?,?,?)", row)
+            cursor.execute("INSERT INTO users(firstName, lastName) VALUES (?,?,?)", row)
             
     conn.commit()
 
