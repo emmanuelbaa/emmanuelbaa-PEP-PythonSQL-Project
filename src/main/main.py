@@ -80,7 +80,7 @@ def load_and_clean_call_logs(file_path):
         for row in data:
             if len(row) !=5 or not all(field.strip() for field in row):
                 continue
-            cursor.execute("INSERT INTO callLogs(phoneNumber, startTime, endTime, direction, userId) VALUES(?, ?, ?, ?, ?, ?)", row)
+            cursor.execute("INSERT INTO callLogs(phoneNumber, startTime, endTime, direction, userId) VALUES(?, ?, ?, ?, ?)", row)
 
         view = cursor.execute("SELECT * FROM callLogs").fetchall()
         print(view)
