@@ -75,7 +75,7 @@ def load_and_clean_call_logs(file_path):
 
     print("TODO: load_call_logs")
     with open(file_path, "r") as f:
-        data = reader.csv(f)
+        data = csv.reader(f)
 
         for row in data:
             if len(row) !=6 or not all(field.strip() for field in row):
