@@ -78,7 +78,7 @@ def load_and_clean_call_logs(file_path):
         data = csv.reader(f)
 
         for row in data:
-            if len(row) !=6 or not all(field.strip() for field in row):
+            if len(row) !=5 or not all(field.strip() for field in row):
                 continue
             cursor.execute("INSERT INTO callLogs(phoneNumber, startTime, endTime, direction, userId) VALUES(?, ?, ?, ?, ?, ?)", row)
 
