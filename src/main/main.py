@@ -62,11 +62,10 @@ def load_and_clean_users(file_path):
         for row in data:
             print(row)
             
-            if len(row) != 2:
+            if len(row) != 2 or not all(field.strip() for field in row):
                 continue
 
-            if not all(field.strip() for field in row):
-                continue
+  
             
         
            
