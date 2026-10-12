@@ -59,7 +59,7 @@ def load_and_clean_users(file_path):
         data = csv.reader(f)
         for row in data:
             
-            if len(row) !=3 or not all(row):
+            if len(row) !=3 or not all(field.strip() for field in row):
                 continue
             cursor.execute("INSERT INTO users(userId, firstName, lastName) VALUES (?,?,?)", row)
     conn.commit()
