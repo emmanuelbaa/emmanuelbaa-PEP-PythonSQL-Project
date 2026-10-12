@@ -62,7 +62,10 @@ def load_and_clean_users(file_path):
         for row in data:
             print(row)
             
-            if len(row) < 3 or not all(field.strip() for field in row):
+            if len(row) != 3:
+                continue
+
+            if not all(field.strip() for field in row):
                 continue
             
             user_id = row[0].strip()
