@@ -106,7 +106,7 @@ def write_user_analytics(csv_file_path):
 
     with open(csv_file_path, "w", newline="") as f:
         write_data = csv.writer(f)
-        write_data.writerow([userId, avgDuration, numCalls]) 
+        write_data.writerow(["userId", "avgDuration", "numCalls"]) 
         for user_id in sorted(num_calls):
             average_calls = total_duration[user_id] / num_calls[user_id]
             write_data.writerow([user_id, average_calls, num_calls[user_id]])
