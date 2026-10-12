@@ -93,8 +93,26 @@ def load_and_clean_call_logs(file_path):
 # You must save records consisting of each userId, avgDuration, and numCalls
 # example: 1,105.0,4 - where 1 is the userId, 105.0 is the avgDuration, and 4 is the numCalls.
 def write_user_analytics(csv_file_path):
+    columns = cursor.execute("SELECT userId, startTime, endTime FROM callLogs").fetchall()
 
-    print("TODO: write_user_analytics")
+    total_duration = {}
+    num_calls = {}
+
+
+    for user_id, start_time, end_time in columns:
+        duration = end_time - start_time
+        total_duration[user_id] = total_duration.get(userId, 0) + duration
+        num_calls[user_id]  = num_calls.get(user_id, 0) + 1
+
+    with open(csv_file_path, "w", newline="") as f:
+        write_data = writer.csv(f)
+        write_data.writerow([userId, avgDuration, numCalls]) 
+        for user_id in sorted(num_calls):
+            average_calls = total_duration[user_id] / num_calls[user_id]
+            write_data.writerow([user_id, average_calls, num_calls[user_id]])
+
+
+    
 
 
 # This function will write the callLogs ordered by userId, then start time.
