@@ -124,7 +124,7 @@ def write_ordered_calls(csv_file_path):
     with open(csv_file_path, "w", newline="") as data:
         write_callLogs = csv.writer(data)
         write_callLogs.writerow(["callId", "phoneNumber", "startTime", "endTime", "direction", "userId"])
-        write_callLogs.writerow(all_callLogs)
+        write_callLogs.writerows(all_callLogs)
     
 
 
