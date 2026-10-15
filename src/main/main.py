@@ -57,10 +57,10 @@ def load_and_clean_users(file_path):
 
     with open(file_path, "r") as f:
         data = csv.reader(f)
-        # skip the heading row
+      
         skip_header_row = next(data, None)
        
-    # loop through the stored data and if any row has a column 2 or has an empty column do not include it 
+  
         for row in data:
             
             # userId is auto-assigned, so a valid row has exactly 2 fields,
@@ -132,7 +132,7 @@ def write_ordered_calls(csv_file_path):
 
     all_callLogs = cursor.execute("SELECT * FROM callLogs ORDER BY userId, startTime").fetchall()
 
-     
+    
     with open(csv_file_path, "w", newline="") as data:
         write_callLogs = csv.writer(data)
         write_callLogs.writerow(["callId", "phoneNumber", "startTime", "endTime", "direction", "userId"])
