@@ -53,18 +53,18 @@ def main():
 
 # This function will load the users.csv file into the users table, discarding any records with incomplete data
 def load_and_clean_users(file_path):
-    # Open and read the csv file as f
-    # store the read data in the variable "data"
+  
 
     with open(file_path, "r") as f:
         data = csv.reader(f)
         # skip the heading row
         skip_header_row = next(data, None)
        
-    # loop through the stored data and if any row has a column more than 2 or has an empty column do not include it 
+    # loop through the stored data and if any row has a column 2 or has an empty column do not include it 
         for row in data:
             
-            
+            # userId is auto-assigned, so a valid row has exactly 2 fields,
+            # none of them empty or whitespace-only
             if len(row) != 2 or not all(field.strip() for field in row):
                 continue
             # insert the the correct or cleaned  data into the users table
@@ -78,12 +78,14 @@ def load_and_clean_users(file_path):
 # This function will load the callLogs.csv file into the callLogs table, discarding any records with incomplete data
 def load_and_clean_call_logs(file_path):
 
-    # I performed the same operation in "load_and_clean_call_logs" here just that the row must have 5 colums and inserted  the clean data into  the callLogs table
+    
     with open(file_path, "r") as f:
         data = csv.reader(f)
         skip_header_row = next(data, next)
 
         for row in data:
+            # callId is auto-assigned, so a valid row has exactly 5 fields,
+            # none of them empty or whitespace-only
             if len(row) !=5 or not all(field.strip() for field in row):
                 continue
             cursor.execute("INSERT INTO callLogs(phoneNumber, startTime, endTime, direction, userId) VALUES(?, ?, ?, ?, ?)", row)
@@ -98,24 +100,23 @@ def load_and_clean_call_logs(file_path):
 # You must save records consisting of each userId, avgDuration, and numCalls
 # example: 1,105.0,4 - where 1 is the userId, 105.0 is the avgDuration, and 4 is the numCalls.
 def write_user_analytics(csv_file_path):
-    # i stored the selected colums that i will be working in to the "columns" variable
+    #"columns" holds the wanted columns from the callLogs table.
     columns = cursor.execute("SELECT userId, startTime, endTime FROM callLogs").fetchall()
-# created a dictionary to hold the total duration and number of calls
+
     total_duration = {}
     num_calls = {}
 
-# i loop through the columns stored in the columns variable and got the "userId", start time and endtime
+#loop through the columns stored in the columns variable and get the "userId", start time and endtime
     for user_id, start_time, end_time in columns:
-        # as i get hold of the end time and start time, i was able to calculate the duration of a call by subtracting startime from endtime
+        
         duration = end_time - start_time
-        # getting the call total duration for the current user, the get function was used where the duration starts from 0 and increased by the duration
+      
         total_duration[user_id] = total_duration.get(user_id, 0) + duration
-        # the number of calls for a user was also calculated 
+   
         num_calls[user_id]  = num_calls.get(user_id, 0) + 1
-# here, I am storing the average call of each user and their number of calls in the "csv" file path
+
     with open(csv_file_path, "w", newline="") as f:
         write_data = csv.writer(f)
-        
         write_data.writerow(["userId", "avgDuration", "numCalls"]) 
         for user_id in sorted(num_calls):
             average_calls = total_duration[user_id] / num_calls[user_id]
@@ -128,10 +129,10 @@ def write_user_analytics(csv_file_path):
 # This function will write the callLogs ordered by userId, then start time.
 # Then, write the ordered callLogs to orderedCalls.csv
 def write_ordered_calls(csv_file_path):
-# stored the columns colums into the "all_callLogs" variable 
+
     all_callLogs = cursor.execute("SELECT * FROM callLogs ORDER BY userId, startTime").fetchall()
 
-    
+     
     with open(csv_file_path, "w", newline="") as data:
         write_callLogs = csv.writer(data)
         write_callLogs.writerow(["callId", "phoneNumber", "startTime", "endTime", "direction", "userId"])
